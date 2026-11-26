@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelf · Books Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="hero">
+    <p class="eyebrow">A tiny reading room</p>
+    <h1>Shelf<span>.</span></h1>
+    <p class="lede">Five stories worth getting lost in. Pick a cover to read what it's about.</p>
+    <p class="count" id="book-count">&nbsp;</p>
+  </header>
+
+  <main>
+    <!-- Filled by scripts.js after fetch('/api/books') -->
+    <ul id="book-list" class="shelf">
+      <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+      <li class="skeleton"></li><li class="skeleton"></li>
+    </ul>
+  </main>
+
+  <!-- Details drawer: filled by fetch('/api/books/:id') -->
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="book-details" class="drawer" aria-hidden="true">
+    <button id="close-details" class="close" aria-label="Close">&times;</button>
+    <div id="details-cover" class="cover cover-large"></div>
+    <p id="details-genre" class="genre-tag"></p>
+    <h2 id="details-title"></h2>
+    <p id="details-meta" class="meta"></p>
+    <p id="details-summary" class="summary"></p>
+  </aside>
+
+  <footer>Built with Express (MVC) and vanilla HTML, CSS &amp; JavaScript</footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

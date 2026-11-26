@@ -1,0 +1,14 @@
+{
+  "name": "books-catalog",
+  "version": "1.0.0",
+  "description": "SIT725 Task 5.1P - read-only Books catalog using the MVC structure (Express + vanilla JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Zalak Joishar",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
