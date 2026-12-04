@@ -269,3 +269,65 @@ footer { text-align: center; padding: 0 24px 36px; font-size: 13px; color: var(-
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .book { opacity: 1; }
 }
+
+/* ---------- Added for Task 5.2C ---------- */
+.hero .catalogue-title {
+  font-size: clamp(34px, 5vw, 54px);
+  letter-spacing: -1px;
+  max-width: 820px;
+  margin: 10px auto 10px;
+  line-height: 1.1;
+}
+.get-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 15px 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -12px rgba(30, 27, 24, 0.7);
+  transition: background 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.get-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(181, 83, 47, 0.7); }
+.get-btn:active { transform: translateY(0); }
+.get-btn .spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.get-btn.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.book .price {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(181, 83, 47, 0.1);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+.cover .cover-title { margin-top: auto; }
+
+.details {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+.details dt { font-weight: 600; color: var(--muted); font-size: 14px; padding-top: 2px; }
+.details dd { margin: 0; line-height: 1.6; }
+.details .d-title { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; }
+.details .d-summary { font-size: 15px; line-height: 1.7; }
+.details .d-price { font-weight: 600; font-size: 18px; color: var(--accent); }
+.drawer-open .drawer > :nth-child(3) { transition-delay: 0.22s; }

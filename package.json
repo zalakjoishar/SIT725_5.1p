@@ -1,14 +1,16 @@
 {
   "name": "books-catalog",
-  "version": "1.0.0",
-  "description": "SIT725 Task 5.1P - read-only Books catalog using the MVC structure (Express + vanilla JS)",
+  "version": "2.0.0",
+  "description": "SIT725 Task 5.2C - Books catalog with MVC + MongoDB (price stored as Decimal128)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "seed": "node seed.js"
   },
   "author": "Zalak Joishar",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
   }
 }

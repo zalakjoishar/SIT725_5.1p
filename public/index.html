@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shelf · Books Catalog</title>
+  <title>Shelf · Books Catalogue</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
@@ -13,32 +13,35 @@
   <div class="glow glow-b"></div>
 
   <header class="hero">
-    <p class="eyebrow">A tiny reading room</p>
-    <h1>Shelf<span>.</span></h1>
-    <p class="lede">Five stories worth getting lost in. Pick a cover to read what it's about.</p>
-    <p class="count" id="book-count">&nbsp;</p>
+    <p class="eyebrow">Shelf · a tiny reading room</p>
+    <h1 class="catalogue-title">Books Catalogue developed by s226560291</h1>
+    <p class="lede">Click the button below to get all books from the server:</p>
+    <button id="get-books" class="get-btn">
+      <span>Get all books</span><span class="spinner" aria-hidden="true"></span>
+    </button>
   </header>
 
   <main>
     <!-- Filled by scripts.js after fetch('/api/books') -->
-    <ul id="book-list" class="shelf">
-      <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
-      <li class="skeleton"></li><li class="skeleton"></li>
-    </ul>
+    <ul id="book-list" class="shelf"></ul>
   </main>
 
-  <!-- Details drawer: filled by fetch('/api/books/:id') -->
+  <!-- Details of ONE book: filled by fetch('/api/books/:id') -->
   <div id="backdrop" class="backdrop"></div>
   <aside id="book-details" class="drawer" aria-hidden="true">
     <button id="close-details" class="close" aria-label="Close">&times;</button>
     <div id="details-cover" class="cover cover-large"></div>
-    <p id="details-genre" class="genre-tag"></p>
-    <h2 id="details-title"></h2>
-    <p id="details-meta" class="meta"></p>
-    <p id="details-summary" class="summary"></p>
+    <dl class="details">
+      <dt>Title:</dt><dd id="d-title" class="d-title"></dd>
+      <dt>Author:</dt><dd id="d-author"></dd>
+      <dt>Year:</dt><dd id="d-year"></dd>
+      <dt>Genre:</dt><dd id="d-genre"></dd>
+      <dt>Summary:</dt><dd id="d-summary" class="d-summary"></dd>
+      <dt>Price (AUD):</dt><dd id="d-price" class="d-price"></dd>
+    </dl>
   </aside>
 
-  <footer>Built with Express (MVC) and vanilla HTML, CSS &amp; JavaScript</footer>
+  <footer>Built with Express (MVC), MongoDB and vanilla HTML, CSS &amp; JavaScript</footer>
 
   <script src="js/scripts.js"></script>
 </body>
