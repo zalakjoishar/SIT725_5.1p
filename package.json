@@ -1,7 +1,7 @@
 {
   "name": "books-catalog",
-  "version": "2.0.0",
-  "description": "SIT725 Task 5.2C - Books catalog with MVC + MongoDB (price stored as Decimal128)",
+  "version": "3.0.0",
+  "description": "SIT725 Task 5.3D - Books catalog with MVC + MongoDB, server-side validation and safe writes",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

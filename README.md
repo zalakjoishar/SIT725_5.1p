@@ -1,11 +1,11 @@
-# Shelf – Books Catalogue (MVC + MongoDB) – SIT725 Task 5.2C
+# Shelf – Books Catalogue (MVC + MongoDB + Safe Writes) – SIT725 Task 5.3D
 
-Read-only Books catalogue built with **Node.js + Express** in the Week 5 **MVC** layout, with the data
-stored in a **local MongoDB** database through **Mongoose**. The client is vanilla HTML/CSS/JS.
+Read-only Books catalogue from 5.2C, extended with **server-side validation** (Mongoose schema rules)
+and **safe-write** endpoints for creating and updating books.
 
 ## Run it
 
-1. Start MongoDB locally (MongoDB Community Server on `localhost:27017`).
+1. Make sure MongoDB is running locally (`localhost:27017`).
 2. Install, seed and start:
 
 ```bash
@@ -14,31 +14,50 @@ npm run seed
 npm start
 ```
 
-3. Open http://localhost:3000 and click **Get all books**.
+3. In a **second** terminal, run the validation tests (Node.js 18+):
 
-Database: `booksCatalogDB`, collection `books` (URI hardcoded in `server.js` and `seed.js`).
+```bash
+node validation-tests.js
+```
 
-## Book schema (`models/book.model.js`)
+The tests create some test books each run. Run `npm run seed` again afterwards to reset the database to the five original books.
 
-`id` (String), `title` (String), `author` (String), `year` (Number), `genre` (String),
-`summary` (String), `price` (**Decimal128**, AUD). The price is converted to a string such as `"29.99"` when sent as JSON.
+## Endpoints
 
-## API
+| Method | Path | Success | Errors |
+|---|---|---|---|
+| GET | `/api/books` | 200 + all books | 500 |
+| GET | `/api/books/:id` | 200 + one book | 404 |
+| POST | `/api/books` | **201** + created book | **400** validation / unknown field / bad JSON, **409** duplicate id |
+| PUT | `/api/books/:id` | **200** + updated book | **400** validation / unknown field / id change, **404** not found |
+| GET | `/api/integrity-check42` | **204** No Content | – |
 
-| Method | Route | Controller |
-|---|---|---|
-| GET | `/api/books` | `getAllBooks` |
-| GET | `/api/books/:id` | `getBookById` (404 if not found) |
+JSON responses: `{ statusCode, data, message, developedBy: "s226560291", errors?: [{ field, message }] }`
+
+## Validation rules (`models/book.model.js`)
+
+| Field | Rules |
+|---|---|
+| id | required, string, `b` + digits, 2–20 chars, unique, immutable |
+| title | required, string, trimmed, 1–200 chars |
+| author | required, string, trimmed, 2–100 chars, letters (any language), spaces, `.` `'` `-` only |
+| year | required, integer, 1450 to the current year |
+| genre | required, string, one of the allowed genres |
+| summary | required, string, trimmed, 20–1000 chars |
+| price | required, Decimal128 (AUD), 0.01–999.99, max 2 decimal places |
+
+All string/number fields use `cast: false` (no silent type conversion) and the schema uses `strict: 'throw'`.
 
 ## Structure
 
 ```
 books-catalog/
-├── server.js                        # Express app, MongoDB connection, mounts /api/books
-├── seed.js                          # npm run seed: inserts the 5 books (with AUD prices)
-├── models/book.model.js             # Mongoose schema (price as Decimal128)
-├── services/books.service.js        # Queries MongoDB through the model
-├── controllers/books.controller.js  # Handles requests and responses
+├── server.js                        # Express app, MongoDB connection, routes, JSON error handler
+├── seed.js                          # npm run seed: the 5 books from 5.1P with AUD prices
+├── validation-tests.js              # Mandatory test script (73 tests)
+├── models/book.model.js             # Schema + validation rules
+├── services/books.service.js        # Reads + safe writes (field whitelist, immutability, 409/404)
+├── controllers/books.controller.js  # HTTP status codes and response shape
 ├── routes/books.routes.js           # Routes only, no logic
-└── public/                          # index.html, css/styles.css, js/scripts.js
+└── public/                          # Shelf UI (vanilla HTML/CSS/JS)
 ```

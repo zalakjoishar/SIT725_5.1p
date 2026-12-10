@@ -6,4 +6,8 @@ const booksController = require('../controllers/books.controller');
 router.get('/', booksController.getAllBooks);
 router.get('/:id', booksController.getBookById);
 
+// Safe writes
+router.post('/', booksController.createBook);
+router.put('/:id', booksController.updateBook);
+
 module.exports = router;
